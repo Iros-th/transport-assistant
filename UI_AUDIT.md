@@ -1,7 +1,7 @@
 # UI audit: Transport Assistant
 
-Branch `ui/polish` (from `perf/speed-pass`). Not pushed, not deployed.
-Frontend is static (no build step). Verified: `node --check` passes on every `frontend/*.js`. Python tests not run (pytest not installed here; no backend change).
+Branch `ui/polish` (from `perf/speed-pass`). Pushed, not deployed.
+Frontend is static (no build step). Verified: `node --check` passes on every `frontend/*.js`; `pytest -q`: 89 passed.
 
 ## Audit result
 Already strong: 48px touch targets, 17px base, AA+ contrast in light and dark tokens, `prefers-reduced-motion` present, `aria-pressed`/`aria-live`/`role` used, safe-area handling. Little to fix.
@@ -16,3 +16,11 @@ Already strong: 48px touch targets, 17px base, AA+ contrast in light and dark to
 - Inline `style="margin-top:16px"` in index.html; move to CSS.
 - Autocomplete combobox lacks `aria-activedescendant` / `aria-controls`.
 - No visual regression or screen-reader pass done.
+
+## Size (no build step; files served as written)
+| File | perf/speed-pass raw / gzip -9 | ui/polish raw / gzip -9 |
+|---|---|---|
+| index.html | 12327 B / 3248 B | 12768 B / 3422 B |
+| styles.css | 21223 B / 4979 B | 21453 B / 5037 B |
+
+JS files unchanged. Runtime speed not measured.
